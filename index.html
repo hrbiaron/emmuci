@@ -33,6 +33,8 @@ button{font:inherit;border:0;cursor:pointer;-webkit-appearance:none;appearance:n
 #bubble b{display:block;font-size:.34rem;letter-spacing:.03em;opacity:.65}
 #bubble.aron{border-color:#c9ae84}
 #bubble.fairy{border-color:#4fd1b5}
+#bubble.chrissi{border-color:#7cc795}
+#bubble.pablo{border-color:#9a6a4c}
 
 /* ---------- buttons ---------- */
 .btn{position:absolute;z-index:20;border-radius:50%;background:#ff5fa8;color:#fff;box-shadow:0 .14rem 0 #c93d83,0 .3rem .5rem rgba(0,0,0,.2);display:grid;place-items:center;line-height:1}
@@ -72,7 +74,11 @@ button{font:inherit;border:0;cursor:pointer;-webkit-appearance:none;appearance:n
 .uni-w{position:absolute;left:3.3rem;bottom:0;width:5.2rem}
 .fairy-w{position:absolute;width:2.3rem;left:.3rem;top:5.2rem;z-index:26;animation:float 1.6s infinite alternate ease-in-out}
 .fairy-w.flyin{animation:flyin 1.2s both,float 1.6s 1.2s infinite alternate ease-in-out}
-.aron-w.big{position:absolute;left:50%;bottom:6%;width:5.6rem;margin-left:-2.8rem;z-index:5}
+.g-aron,.g-chrissi,.g-pablo{position:absolute;bottom:calc(3% + 2.4rem);z-index:5}
+.g-aron{left:.15rem;width:3.5rem}
+.g-chrissi{left:3.3rem;width:3.3rem}
+.g-pablo{left:6.45rem;width:3.3rem;bottom:calc(3% + 2.3rem);z-index:6}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:wag .35s infinite alternate ease-in-out}
 
 /* ---------- backgrounds ---------- */
 .sky{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(#8fd3ff,#d9f1ff 55%,#ffe3f3)}
@@ -130,20 +136,24 @@ button{font:inherit;border:0;cursor:pointer;-webkit-appearance:none;appearance:n
 /* ---------- finale ---------- */
 .sc-finale{background:linear-gradient(#ffd1ec,#e3ccff 60%,#c9b2ff);--fb:calc(2.1rem + 2.5%)}
 .sc-finale .btn{width:1.8rem;height:1.8rem;bottom:1.2%;font-size:.95rem}
-.cake-w{position:absolute;left:1.2rem;width:7.6rem;bottom:calc(var(--fb) + 3.3rem);z-index:4}
+.cake-w{position:absolute;left:1.6rem;width:6.8rem;bottom:calc(var(--fb) + 3.2rem);z-index:4}
 .cake{display:block;width:100%;height:auto;overflow:visible}
 .flame{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .2s}
 .candle.lit .flame{opacity:1;animation:flick .22s infinite alternate}
 .candle .ring{transform-box:fill-box;transform-origin:50% 50%;animation:pulse .7s infinite alternate}
 .candle.lit .ring{display:none}
 .fin{position:absolute;bottom:var(--fb);z-index:6}
-.fin-aron{left:-3.4rem;width:2.9rem;transition:left .7s cubic-bezier(.3,1.4,.5,1)}
-.fin-aron.in{left:.15rem}
-.fin-emma{left:3.55rem;width:2.6rem}
-.fin-uni{left:5.9rem;width:4rem}
+.fin-aron{left:-.15rem;width:2.35rem}
+.fin-chrissi{left:1.8rem;width:2.25rem}
+.fin-emma{left:3.85rem;width:2.3rem;z-index:7}
+.fin-pablo{left:5.75rem;width:2rem;z-index:8}
+.fin-uni{left:7.15rem;width:3.05rem}
+.fam{transform:translateX(-9rem);transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.fin-pablo.fam{transform:translateX(6rem)}
+.fam.in,.fin-pablo.fam.in{transform:none}
 .dance .fin>svg{animation:bob .42s infinite alternate}
 .dance .fin-emma>svg{animation-delay:.2s}
-.sign{position:absolute;left:0;width:100%;bottom:calc(1.2% + .6rem);text-align:center;font-size:.42rem;color:#8a4fb5;z-index:7;opacity:0;transition:opacity .6s}
+.sign{position:absolute;left:0;width:100%;bottom:calc(1.2% + .3rem);text-align:center;font-size:.36rem;line-height:1.3;color:#8a4fb5;z-index:7;opacity:0;transition:opacity .6s}
 .sign.show{opacity:1}
 
 /* ---------- play ---------- */
@@ -187,6 +197,7 @@ button{font:inherit;border:0;cursor:pointer;-webkit-appearance:none;appearance:n
 @keyframes flyin{from{left:10rem;top:1rem}}
 @keyframes rise{to{transform:translateY(-135vh)}}
 @keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
 @keyframes flick{from{transform:scale(1,1)}to{transform:scale(.88,1.14)}}
 @keyframes twinkle{from{transform:scale(.88) rotate(-8deg)}to{transform:scale(1.12) rotate(8deg)}}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
@@ -226,7 +237,11 @@ button{font:inherit;border:0;cursor:pointer;-webkit-appearance:none;appearance:n
 const T = {
   a1:['aron','Boldog szülinapot, Emmuci!'],
   a2:['aron','Hatéves lettél! Hű, de nagy vagy már!'],
-  a3:['aron','Hoztam neked egy varázslatos kalandot. Gyere, mutatom!'],
+  a3:['aron','Hoztunk neked egy varázslatos kalandot. Gyere, mutatjuk!'],
+  k1:['chrissi','Boldog szülinapot, Emmuci! Hatéves lettél, de nagy lány vagy már!'],
+  k2:['chrissi','Sok-sok boldogságot kívánok, Emmuci!'],
+  b1:['pablo','Vau-vau! Boldog szülinapot, Emmuci!'],
+  b2:['pablo','Vau-vau! Gyere, játsszunk!'],
   a4:['aron','Isten éltessen sokáig, Emmuci!'],
   f1:['fairy','Szia, Emma! Csillám vagyok, a szülinapi tündér.'],
   f2:['fairy','Jaj! A szél elfújta a hat varázscsillagot a tortádról!'],
@@ -245,8 +260,8 @@ const T = {
   r1:['fairy','Érintsd meg a képernyőt, és ugorj! Gyűjtsd a csillámport!'],
   r2:['fairy','Hurrá! Ügyes vagy! Szivárvány!']
 };
-const NAME = {aron:'Áron', fairy:'Csillám tündér'};
-const VOX  = {aron:{pitch:.7,rate:.95}, fairy:{pitch:1.6,rate:1.05}};
+const NAME = {aron:'Áron', chrissi:'Chrissi', pablo:'Pablo', fairy:'Csillám tündér'};
+const VOX  = {aron:{pitch:.7,rate:.95}, chrissi:{pitch:1.2,rate:.95}, pablo:{pitch:.95,rate:1.1}, fairy:{pitch:1.6,rate:1.05}};
 const COL  = ['#ff9ecf','#9edcff','#c9a6ff','#fff3a0','#a8f0c6','#ffb37a'];
 
 /* ---------- segédek ---------- */
@@ -287,6 +302,7 @@ const sfx={
   tap(){tone(660,.08,{type:'triangle',vol:.2})},
   star(){[784,988,1175,1568].forEach((f,i)=>tone(f,.28,{at:i*.07,type:'triangle'}))},
   magic(){for(let i=0;i<12;i++)tone(900+Math.random()*1600,.2,{at:i*.045,vol:.11})},
+  bark(){ [0,.22].forEach(a=>{ tone(430,.13,{at:a,to:170,type:'sawtooth',vol:.17}); tone(250,.13,{at:a,to:110,type:'square',vol:.09}); }); },
   giggle(){[900,1100,950,1200,1000].forEach((f,i)=>tone(f,.09,{at:i*.09,type:'triangle',vol:.16}))},
   note(i){tone([523,587,659,698,784,880][i%6],.45,{type:'triangle'})},
   neigh(){
@@ -345,7 +361,7 @@ function voice(who,text,key){
       if(buf&&AC){ const s=AC.createBufferSource(); s.buffer=buf; s.connect(AC.destination); s.onended=done; s.start(); curSrc=s; return; }
       // ha nincs (vagy nem indul el) magyar gépi hang: rajzfilmes „blabla”
       const babble=()=>{
-        const base={aron:170,fairy:560}[who]||400, n=Math.max(5,Math.round(text.length/3)); let i=0;
+        const base={aron:170,chrissi:330,pablo:230,fairy:560}[who]||400, n=Math.max(5,Math.round(text.length/3)); let i=0;
         babTimer=setInterval(()=>{ if(fin||i++>=n){clearInterval(babTimer);babTimer=null;done();return}
           if(text[i*3]!==' ') tone(base*(1+Math.random()*.45),.07,{type:'square',vol:.07}); },85);
       };
@@ -371,6 +387,7 @@ async function say(key){
   $$('.talk').forEach(e=>e.classList.remove('talk'));
   bubble.className='show '+who; $('#bwho').textContent=NAME[who]; $('#btext').textContent=text;
   const els=$$('[data-who="'+who+'"]'); els.forEach(e=>e.classList.add('talk'));
+  if(who==='pablo'){ sfx.bark(); await wait(550); if(id!==sayId) return; }
   await Promise.all([voice(who,text,key), wait(2200+text.length*85)]);
   if(id===sayId){ els.forEach(e=>e.classList.remove('talk')); setTimeout(()=>{ if(id===sayId) hideBubble(); },8000); }
 }
@@ -541,8 +558,8 @@ function aronSVG(head){ return `
   <path d="M68 50 Q100 30 134 50 Q104 40 68 50 Z" fill="#A5825A"/>
   <g fill="none" stroke="#6E5134" stroke-width="4" stroke-linecap="round"><path d="M66 77 Q77 71 88 77"/><path d="M112 77 Q123 71 134 77"/></g>
   <g class="eyes">
-    <ellipse cx="78" cy="91" rx="5.2" ry="6.8" fill="#2a2230"/><circle cx="80" cy="88.5" r="1.9" fill="#fff"/>
-    <ellipse cx="122" cy="91" rx="5.2" ry="6.8" fill="#2a2230"/><circle cx="124" cy="88.5" r="1.9" fill="#fff"/>
+    <ellipse cx="78" cy="91" rx="7.5" ry="8.5" fill="#fff"/><circle cx="78.5" cy="92" r="5.6" fill="#4A8FD4"/><circle cx="78.5" cy="92" r="2.6" fill="#1b2030"/><circle cx="80.5" cy="89.5" r="1.7" fill="#fff"/>
+    <ellipse cx="122" cy="91" rx="7.5" ry="8.5" fill="#fff"/><circle cx="121.5" cy="92" r="5.6" fill="#4A8FD4"/><circle cx="121.5" cy="92" r="2.6" fill="#1b2030"/><circle cx="123.5" cy="89.5" r="1.7" fill="#fff"/>
   </g>
   <path d="M96 100 q4 5 8 0" stroke="#D9A886" stroke-width="2.5" fill="none" stroke-linecap="round"/>
   <g class="mouth">
@@ -579,6 +596,69 @@ function uniSVG(){ return `
   <path d="M170 110 Q184 124 204 128" stroke="#FF5FA8" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="187" cy="127" r="5" fill="#FFD93B"/>
   <path class="leash" d="M178 117 Q84 200 -30 169" stroke="#FF5FA8" stroke-width="4" fill="none" stroke-linecap="round"/>
   <circle class="glow" cx="237" cy="6" r="52" fill="url(#glowG)"/>
+</svg>`; }
+
+const CSKIN='#F7D5C0', CHAIR='#B8895C', CHAIR2='#97693F', CTOP='#F29FB5';
+function chrissiSVG(head){ return `
+<svg class="ch chrissi" viewBox="${head?'40 26 120 120':'0 0 200 330'}">
+  <path d="M50 92 Q40 30 100 30 Q160 30 150 92 L158 192 Q130 206 100 200 Q70 206 42 192 Z" fill="${CHAIR}"/>
+  <rect x="72" y="236" width="24" height="74" rx="11" fill="#43609A"/><rect x="104" y="236" width="24" height="74" rx="11" fill="#43609A"/>
+  <ellipse cx="82" cy="313" rx="17" ry="9" fill="#fff" stroke="#e3c7d2" stroke-width="2"/><ellipse cx="118" cy="313" rx="17" ry="9" fill="#fff" stroke="#e3c7d2" stroke-width="2"/>
+  <rect x="91" y="124" width="18" height="26" fill="#EDC3A8"/>
+  <path d="M64 152 Q100 140 136 152 L140 246 Q100 256 60 246 Z" fill="${CTOP}"/>
+  <path d="M88 150 Q100 162 112 150" stroke="${CSKIN}" stroke-width="6" fill="none"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M66 160 Q52 196 56 232" stroke="${CSKIN}" stroke-width="13"/><path d="M67 157 Q59 170 57 184" stroke="${CTOP}" stroke-width="18"/>
+  </g>
+  <circle cx="56" cy="236" r="8" fill="${CSKIN}"/>
+  <g class="wave">
+    <path d="M134 158 Q158 142 164 106" stroke="${CSKIN}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M133 157 Q146 150 153 138" stroke="${CTOP}" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <circle cx="165" cy="100" r="10" fill="${CSKIN}"/>
+  </g>
+  <path d="M54 100 Q46 150 62 194 Q74 198 78 188 Q66 150 70 112 Z" fill="${CHAIR}" stroke="${CHAIR2}" stroke-width="2"/>
+  <path d="M146 100 Q154 150 138 194 Q126 198 122 188 Q134 150 130 112 Z" fill="${CHAIR}" stroke="${CHAIR2}" stroke-width="2"/>
+  <circle cx="100" cy="88" r="47" fill="${CSKIN}"/>
+  <path d="M52 96 Q46 34 100 34 Q154 34 150 92 Q144 62 112 54 Q92 72 60 78 Q55 86 52 96 Z" fill="${CHAIR}"/>
+  <path d="M70 52 Q96 40 124 48" stroke="#D2A577" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g fill="none" stroke="${CHAIR2}" stroke-width="3" stroke-linecap="round"><path d="M70 80 Q80 75 90 80"/><path d="M110 80 Q120 75 130 80"/></g>
+  <g class="eyes">
+    <ellipse cx="80" cy="94" rx="8.5" ry="10" fill="#fff"/><circle cx="80.5" cy="95.5" r="6.4" fill="#3FA36A"/><circle cx="80.5" cy="95.5" r="3" fill="#1F2A22"/><circle cx="83" cy="92.5" r="2" fill="#fff"/>
+    <ellipse cx="120" cy="94" rx="8.5" ry="10" fill="#fff"/><circle cx="119.5" cy="95.5" r="6.4" fill="#3FA36A"/><circle cx="119.5" cy="95.5" r="3" fill="#1F2A22"/><circle cx="122" cy="92.5" r="2" fill="#fff"/>
+    <g stroke="#5a3e28" stroke-width="2" stroke-linecap="round"><path d="M72 88 l-4 -3"/><path d="M128 88 l4 -3"/></g>
+  </g>
+  <path d="M97 106 q3 3 6 0" stroke="#E0A98F" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="68" cy="110" rx="8" ry="5" fill="#FF9FB0" opacity=".55"/><ellipse cx="132" cy="110" rx="8" ry="5" fill="#FF9FB0" opacity=".55"/>
+  <g class="mouth">
+    <path d="M85 114 Q100 132 115 114 Q100 118 85 114 Z" fill="#B23A55"/>
+    <path d="M90 115.5 Q100 119 110 115.5 L108.5 119.5 Q100 122 91.5 119.5 Z" fill="#fff"/>
+  </g>
+</svg>`; }
+
+const DOG='#4A2C1E', DOG2='#5E3826', DOG3='#36201A';
+function pabloSVG(head){ return `
+<svg class="ch pablo" viewBox="${head?'34 22 132 132':'0 0 210 215'}">
+  <path class="tail" d="M150 176 Q196 156 186 114" stroke="${DOG}" stroke-width="15" fill="none" stroke-linecap="round"/>
+  <ellipse cx="100" cy="156" rx="54" ry="50" fill="${DOG}"/>
+  <ellipse cx="100" cy="146" rx="30" ry="36" fill="${DOG2}"/>
+  <rect x="71" y="156" width="20" height="50" rx="10" fill="${DOG}"/><rect x="109" y="156" width="20" height="50" rx="10" fill="${DOG}"/>
+  <ellipse cx="81" cy="205" rx="15" ry="8" fill="${DOG2}"/><ellipse cx="119" cy="205" rx="15" ry="8" fill="${DOG2}"/>
+  <path d="M64 116 Q100 134 136 116" stroke="#E0433F" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="100" cy="130" r="6.5" fill="#FFD93B" stroke="#E8B500" stroke-width="1.5"/>
+  <ellipse cx="100" cy="74" rx="46" ry="42" fill="${DOG}"/>
+  <path d="M60 48 Q34 52 38 106 Q52 116 64 98 Z" fill="${DOG3}"/>
+  <path d="M140 48 Q166 52 162 106 Q148 116 136 98 Z" fill="${DOG3}"/>
+  <ellipse cx="100" cy="96" rx="27" ry="20" fill="${DOG2}"/>
+  <g class="eyes">
+    <ellipse cx="80" cy="66" rx="8" ry="8.5" fill="#fff"/><circle cx="80.5" cy="67" r="6" fill="#4FB06E"/><circle cx="80.5" cy="67" r="2.8" fill="#14100c"/><circle cx="82.6" cy="64.6" r="1.8" fill="#fff"/>
+    <ellipse cx="120" cy="66" rx="8" ry="8.5" fill="#fff"/><circle cx="119.5" cy="67" r="6" fill="#4FB06E"/><circle cx="119.5" cy="67" r="2.8" fill="#14100c"/><circle cx="121.6" cy="64.6" r="1.8" fill="#fff"/>
+  </g>
+  <g fill="none" stroke="#6b4632" stroke-width="3" stroke-linecap="round"><path d="M72 54 Q80 50 88 54"/><path d="M112 54 Q120 50 128 54"/></g>
+  <ellipse cx="100" cy="84" rx="10.5" ry="7.5" fill="#1A0F0B"/><ellipse cx="97" cy="81.5" rx="3.5" ry="2" fill="#6a5448"/>
+  <path d="M100 91 V97" stroke="#1A0F0B" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="mouth">
+    <path d="M86 98 Q100 116 114 98 Q100 103 86 98 Z" fill="#2a1410"/>
+    <ellipse cx="100" cy="110" rx="7" ry="7.5" fill="#FF8FA3"/><path d="M100 104 V113" stroke="#E86F86" stroke-width="1.5"/>
+  </g>
 </svg>`; }
 
 function fairySVG(){ return `
@@ -680,17 +760,22 @@ scenes.greet=(s,g)=>{
   hud(false);
   const bun='<div class="bunting">'+Array.from({length:10},(_,i)=>'<i style="border-top-color:'+COL[i%COL.length]+'"></i>').join('')+'</div>';
   s.innerHTML='<div class="sky"></div><div class="sun"></div>'+bun+'<div class="hills"></div><div class="ground"></div>'+
-    '<div class="aron-w big" data-who="aron">'+aronSVG()+'</div><button class="btn next" aria-label="Tovább">▶</button>'+
+    '<div class="g-aron" data-who="aron">'+aronSVG()+'</div><div class="g-chrissi" data-who="chrissi">'+chrissiSVG()+'</div><div class="g-pablo" data-who="pablo">'+pabloSVG()+'</div>'+
+    '<button class="btn next" aria-label="Tovább">▶</button>'+
     (isDone()?'<button class="btn toplay" aria-label="Játszótér">🦄</button>':'');
-  const aron=$('.aron-w',s); let busy=true, k=0;
+  let busy=true;
   (async()=>{
-    await wait(700); if(g!==gen) return;
-    await say('a1'); if(g!==gen) return; confetti(30);
-    await say('a2'); if(g!==gen) return;
-    await say('a3'); if(g!==gen) return;
-    busy=false; $('.next',s).classList.add('pulse');
+    await wait(700);
+    for(const key of ['a1','k1','b1','a3']){
+      if(g!==gen) return; const n=$('[data-who="'+T[key][0]+'"]',s); if(n) hop(n);
+      await say(key); if(key==='a1') confetti(30);
+    }
+    if(g!==gen) return; busy=false; $('.next',s).classList.add('pulse');
   })();
-  on(aron,async()=>{ if(busy) return; busy=true; confetti(25); hop(aron); await say(['a1','a4','a2'][k++%3]); busy=false; });
+  [['.g-aron',['a1','a2','a4']],['.g-chrissi',['k1','k2']],['.g-pablo',['b1','b2']]].forEach(([sel,keys])=>{
+    const n=$(sel,s); let i=0;
+    on(n,async()=>{ if(busy) return; busy=true; confetti(18); hop(n); await say(keys[i++%keys.length]); busy=false; });
+  });
   hint=()=>{ if(!busy){ busy=true; say('a1').then(()=>busy=false); } };
   const iv=setInterval(()=>balloon(s),1500); cleanup.push(()=>clearInterval(iv));
   on($('.next',s),()=>{ sfx.tap(); go('story'); });
@@ -799,9 +884,10 @@ scenes.magic=(s,g)=>{
 scenes.finale=(s,g)=>{
   setStars(6); hud(true);
   s.innerHTML='<div class="cake-w">'+cakeSVG()+'</div>'+
-    '<div class="fin fin-aron" data-who="aron">'+aronSVG()+'</div><div class="fin fin-emma" data-who="emma">'+emmaSVG()+'</div><div class="fin fin-uni" data-who="uni">'+uniSVG()+'</div>'+
-    '<div class="sign">Szeretettel: Áron 💜</div>';
-  const emma=$('.fin-emma',s), uni=$('.fin-uni',s), aron=$('.fin-aron',s); let n=0, partied=false;
+    '<div class="fin fin-aron fam" data-who="aron">'+aronSVG()+'</div><div class="fin fin-chrissi fam" data-who="chrissi">'+chrissiSVG()+'</div>'+
+    '<div class="fin fin-emma" data-who="emma">'+emmaSVG()+'</div><div class="fin fin-pablo fam" data-who="pablo">'+pabloSVG()+'</div><div class="fin fin-uni" data-who="uni">'+uniSVG()+'</div>'+
+    '<div class="sign">Szeretettel:<br>Áron, Chrissi és Pablo 💜</div>';
+  const emma=$('.fin-emma',s), uni=$('.fin-uni',s), fam=$$('.fam',s); let n=0, partied=false;
   uniTap(uni); emmaTap(emma);
   $$('.candle',s).forEach(c=>on(c,async()=>{
     if(c.classList.contains('lit')) return; c.classList.add('lit'); sfx.note(n);
@@ -811,10 +897,12 @@ scenes.finale=(s,g)=>{
   async function party(){
     partied=true; stopVoice(); hideBubble(); await wait(500); if(g!==gen) return;
     let sg=null; if(AC){ sg=AC.createGain(); sg.connect(master); cleanup.push(()=>sg.disconnect()); }
-    confetti(90); s.classList.add('dance'); aron.classList.add('in');
+    confetti(90); s.classList.add('dance'); fam.forEach(f=>f.classList.add('in'));
     const iv=setInterval(()=>confetti(22),1700); cleanup.push(()=>clearInterval(iv));
     const dur=song(sg); await wait(dur*1000+500); if(g!==gen) return;
     await say('c2'); if(g!==gen) return;
+    await say('k2'); if(g!==gen) return;
+    await say('b1'); if(g!==gen) return;
     sfx.magic(); emma.classList.add('fairyfied'); hop(emma,'spin'); const c=center(emma); burst(c[0],c[1],18);
     await wait(700); if(g!==gen) return;
     await say('c3'); if(g!==gen) return;
@@ -822,7 +910,7 @@ scenes.finale=(s,g)=>{
     $('.sign',s).classList.add('show');
     s.insertAdjacentHTML('beforeend','<button class="btn replay" aria-label="Újra">🔁</button><button class="btn toplay pulse" aria-label="Játszótér">🦄</button>');
     on($('.replay',s),()=>{ sfx.tap(); go('greet'); }); on($('.toplay',s),()=>{ sfx.tap(); go('play'); });
-    on(aron,()=>{ confetti(25); hop(aron); say('a4'); });
+    [['aron','a4'],['chrissi','k2'],['pablo','b2']].forEach(([w,key])=>{ const f=$('.fin-'+w,s); on(f,()=>{ confetti(20); hop(f); say(key); }); });
   }
   hint=()=>say(partied?'c2':'c1'); setTimeout(()=>{ if(g===gen) hint(); },500);
 };
@@ -834,7 +922,7 @@ scenes.play=(s,g)=>{
   s.insertAdjacentHTML('beforeend','<div class="rainbow"></div>'+duoHTML()+
     '<div class="tools"><button class="btn mic2" aria-label="Mikrofon">🎤</button><button class="btn lights" aria-label="Fények">🌈</button>'+
     '<button class="btn walkb onn" aria-label="Séta">🐾</button><button class="btn ball" aria-label="Lufik">🎈</button>'+
-    '<button class="btn game pulse" aria-label="Ugrálós játék">🎮</button><button class="btn avatar" data-who="aron" aria-label="Áron">'+aronSVG(true)+'</button></div>');
+    '<button class="btn game pulse" aria-label="Ugrálós játék">🎮</button><button class="btn avatar" data-who="aron" aria-label="Család">'+aronSVG(true)+'</button></div>');
   const duo=$('.duo',s), uni=$('.uni-w',s), emma=$('.emma-w',s), rb=$('.rainbow',s); let busy=false, k=0;
   duo.classList.add('walking'); emma.classList.add('fairyfied');
   on(uni,()=>{ sfx.neigh(); hop(uni); }); emmaTap(emma);
@@ -846,7 +934,12 @@ scenes.play=(s,g)=>{
   });
   on($('.walkb',s),()=>{ w.walking=!w.walking; duo.classList.toggle('walking',w.walking); $('.walkb',s).classList.toggle('onn',w.walking); sfx.tap(); });
   on($('.ball',s),()=>{ sfx.tap(); for(let i=0;i<6;i++) setTimeout(()=>{ if(g===gen) balloon(s); },i*250); });
-  on($('.avatar',s),()=>{ confetti(25); say(['a1','a4'][k++%2]); });
+  const famA=[['aron',aronSVG,'a4'],['chrissi',chrissiSVG,'k2'],['pablo',pabloSVG,'b2']];
+  on($('.avatar',s),async()=>{
+    if(busy) return; busy=true; const av=$('.avatar',s); confetti(20);
+    await say(famA[k%3][2]); if(g!==gen) return;
+    k++; const nx=famA[k%3]; av.dataset.who=nx[0]; av.innerHTML=nx[1](true); busy=false;
+  });
   on($('.game',s),()=>{ sfx.tap(); go('run'); });
   hint=()=>say('p1'); setTimeout(()=>{ if(g===gen) hint(); },500);
 };
