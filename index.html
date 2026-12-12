@@ -148,12 +148,24 @@ button{font:inherit;border:0;cursor:pointer;-webkit-appearance:none;appearance:n
 
 /* ---------- play ---------- */
 .sc-play{--gb:calc(2rem + 3%)}
-.tools{position:absolute;left:0;width:100%;bottom:1.2%;display:flex;justify-content:center;gap:.22rem;z-index:20}
-.tools .btn{position:relative;width:1.72rem;height:1.72rem;font-size:.9rem;background:#fff;box-shadow:0 .12rem 0 #d8c6f2,0 .25rem .4rem rgba(0,0,0,.18);overflow:hidden}
+.tools{position:absolute;left:0;width:100%;bottom:1.2%;display:flex;justify-content:center;gap:.13rem;z-index:20}
+.tools .btn{position:relative;width:1.5rem;height:1.5rem;font-size:.8rem;background:#fff;box-shadow:0 .12rem 0 #d8c6f2,0 .25rem .4rem rgba(0,0,0,.18);overflow:hidden}
 .tools .btn.onn{background:#fff3a0}
 .tools .avatar svg{width:100%;height:100%}
 .rainbow{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:7;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--hx,78%) var(--hy,60%),rgba(255,255,255,.95),rgba(255,120,220,.6) 14%,rgba(120,200,255,.4) 34%,rgba(255,240,130,.2) 52%,transparent 72%);animation:hue 1.4s linear infinite}
 .disco .rainbow{opacity:1}
+
+/* ---------- run (ugrálós játék) ---------- */
+.sc-run .emma-w{left:2.25rem;bottom:1.7rem;width:2.2rem}
+.sc-run .uni-w{left:1.2rem;width:4.6rem}
+.sc-run .leash{display:none}
+.sc-run .duo{will-change:transform}
+.ob{position:absolute;left:0;line-height:1;z-index:9;pointer-events:none;will-change:transform}
+.ob.rock{bottom:calc(var(--gb) - .15rem);font-size:1.25rem}
+.ob.pow{font-size:1.2rem;filter:drop-shadow(0 0 .2rem #fff7a8)}
+.ob.hi{bottom:calc(var(--gb) + 5.1rem)}
+.ob.lo{bottom:calc(var(--gb) + 1.2rem)}
+.score{position:absolute;top:.22rem;left:50%;transform:translateX(-50%);background:#fff;border-radius:1rem;padding:.08rem .5rem;font-size:.72rem;z-index:30;box-shadow:0 .08rem 0 rgba(90,40,120,.25);white-space:nowrap}
 
 /* ---------- fx ---------- */
 .conf{position:absolute;top:-4%;width:.22rem;height:.34rem;border-radius:.05rem;animation:fall linear forwards}
@@ -215,7 +227,7 @@ const T = {
   a1:['aron','Boldog szülinapot, Emmuci!'],
   a2:['aron','Hatéves lettél! Hű, de nagy vagy már!'],
   a3:['aron','Hoztam neked egy varázslatos kalandot. Gyere, mutatom!'],
-  a4:['aron','Nagyon szeretlek, Emmuci!'],
+  a4:['aron','Isten éltessen sokáig, Emmuci!'],
   f1:['fairy','Szia, Emma! Csillám vagyok, a szülinapi tündér.'],
   f2:['fairy','Jaj! A szél elfújta a hat varázscsillagot a tortádról!'],
   f3:['fairy','Keressük meg őket az unikornisoddal!'],
@@ -227,9 +239,11 @@ const T = {
   m1:['fairy','Az utolsó csillag alszik. Mondj valamit, az unikornis megismétli!'],
   m2:['fairy','Felébredt! Megvan mind a hat csillag!'],
   c1:['fairy','Gyújtsd meg a gyertyákat! Érintsd meg mind a hatot!'],
-  c2:['aron','Boldog szülinapot, Emmuci! Nagyon szeretlek!'],
+  c2:['aron','Boldog szülinapot, Emmuci! Isten éltessen sokáig!'],
   c3:['fairy','Mostantól te is tündér vagy, Emma!'],
-  p1:['fairy','Játssz az unikornissal, ameddig csak szeretnél!']
+  p1:['fairy','Játssz az unikornissal, ameddig csak szeretnél!'],
+  r1:['fairy','Érintsd meg a képernyőt, és ugorj! Gyűjtsd a csillámport!'],
+  r2:['fairy','Hurrá! Ügyes vagy! Szivárvány!']
 };
 const NAME = {aron:'Áron', fairy:'Csillám tündér'};
 const VOX  = {aron:{pitch:.7,rate:.95}, fairy:{pitch:1.6,rate:1.05}};
@@ -357,8 +371,8 @@ async function say(key){
   $$('.talk').forEach(e=>e.classList.remove('talk'));
   bubble.className='show '+who; $('#bwho').textContent=NAME[who]; $('#btext').textContent=text;
   const els=$$('[data-who="'+who+'"]'); els.forEach(e=>e.classList.add('talk'));
-  await voice(who,text,key);
-  if(id===sayId){ els.forEach(e=>e.classList.remove('talk')); setTimeout(()=>{ if(id===sayId) hideBubble(); },6000); }
+  await Promise.all([voice(who,text,key), wait(2200+text.length*85)]);
+  if(id===sayId){ els.forEach(e=>e.classList.remove('talk')); setTimeout(()=>{ if(id===sayId) hideBubble(); },8000); }
 }
 function hideBubble(){ bubble.className=''; }
 
@@ -625,10 +639,10 @@ function world(s,walking){
   [[3.5,'🌷'],[6,'🌼'],[8,'🍄'],[12.5,'🌸'],[14.5,'🌷'],[20.5,'🌻'],[22.5,'🍄'],[27.5,'🌼'],[31,'🌸']].forEach(a=>add(a[0],a[1],'bottom:calc(var(--gb) + 1.1rem);font-size:.8rem'));
   [[2,'22%'],[13,'30%'],[24,'25%']].forEach(a=>add(a[0],'☁️','top:'+a[1]+';font-size:2.4rem;opacity:.92',.4));
   add(7,'<span class="flut">🦋</span>','top:46%;font-size:.7rem'); add(20,'<span class="flut">🦋</span>','top:40%;font-size:.7rem');
-  let cam=0,last=performance.now(); const g=gen, api={add,items,walking:!!walking,remove(it){const i=items.indexOf(it); if(i>=0)items.splice(i,1)}};
+  let cam=0,last=performance.now(); const g=gen, api={add,items,speed:1.35,walking:!!walking,remove(it){const i=items.indexOf(it); if(i>=0)items.splice(i,1)}};
   (function loop(now){
     if(g!==gen) return;
-    const dt=Math.min(.05,(now-last)/1000)||0; last=now; if(api.walking) cam+=1.35*dt;
+    const dt=Math.min(.05,(now-last)/1000)||0; last=now; if(api.walking) cam+=api.speed*dt;
     const px=W/10;
     for(const it of items){ const sx=(((it.x-cam*it.par+6)%L)+L)%L-6; it.e.style.transform='translateX('+(sx*px)+'px)'; }
     requestAnimationFrame(loop);
@@ -637,17 +651,17 @@ function world(s,walking){
 }
 
 /* ---------- jelenetek ---------- */
-let gen=0, cleanup=[], hint=null;
+let gen=0, cleanup=[], hint=null, cur='';
 const isDone=()=>{ try{return localStorage.getItem('emmaDone')==='1'}catch(e){return false} };
 const scenes={};
 function go(name){
   gen++; stopVoice(); cleanup.forEach(f=>{try{f()}catch(e){}}); cleanup=[]; hideBubble(); hint=null;
-  $('#home').classList.toggle('show',name==='play'); $('#again').style.display=name==='start'?'none':'';
+  cur=name; $('#home').classList.toggle('show',name==='play'||name==='run'); $('#again').style.display=name==='start'?'none':'';
   const s=el('<div class="sc sc-'+name+'"></div>'); sceneEl.replaceChildren(s);
   scenes[name](s, gen);
 }
 on($('#again'),()=>{ if(hint) hint(); });
-on($('#home'),()=>go('greet'));
+on($('#home'),()=>go(cur==='run'?'play':'greet'));
 document.addEventListener('visibilitychange',()=>{ if(document.hidden){ stopVoice(); if(AC) AC.suspend(); } else if(AC) AC.resume(); });
 
 function uniTap(uni){ on(uni,()=>{ sfx.neigh(); hop(uni); uni.classList.add('lit'); setTimeout(()=>{ if(!uni.dataset.keep) uni.classList.remove('lit'); },1300); }); }
@@ -820,7 +834,7 @@ scenes.play=(s,g)=>{
   s.insertAdjacentHTML('beforeend','<div class="rainbow"></div>'+duoHTML()+
     '<div class="tools"><button class="btn mic2" aria-label="Mikrofon">🎤</button><button class="btn lights" aria-label="Fények">🌈</button>'+
     '<button class="btn walkb onn" aria-label="Séta">🐾</button><button class="btn ball" aria-label="Lufik">🎈</button>'+
-    '<button class="btn avatar" data-who="aron" aria-label="Áron">'+aronSVG(true)+'</button></div>');
+    '<button class="btn game pulse" aria-label="Ugrálós játék">🎮</button><button class="btn avatar" data-who="aron" aria-label="Áron">'+aronSVG(true)+'</button></div>');
   const duo=$('.duo',s), uni=$('.uni-w',s), emma=$('.emma-w',s), rb=$('.rainbow',s); let busy=false, k=0;
   duo.classList.add('walking'); emma.classList.add('fairyfied');
   on(uni,()=>{ sfx.neigh(); hop(uni); }); emmaTap(emma);
@@ -833,7 +847,54 @@ scenes.play=(s,g)=>{
   on($('.walkb',s),()=>{ w.walking=!w.walking; duo.classList.toggle('walking',w.walking); $('.walkb',s).classList.toggle('onn',w.walking); sfx.tap(); });
   on($('.ball',s),()=>{ sfx.tap(); for(let i=0;i<6;i++) setTimeout(()=>{ if(g===gen) balloon(s); },i*250); });
   on($('.avatar',s),()=>{ confetti(25); say(['a1','a4'][k++%2]); });
+  on($('.game',s),()=>{ sfx.tap(); go('run'); });
   hint=()=>say('p1'); setTimeout(()=>{ if(g===gen) hint(); },500);
+};
+
+/* 8 — ugrálós játék: akadályok és csillámpor */
+scenes.run=(s,g)=>{
+  hud(false);
+  const w=world(s,true); let speed=3; w.speed=speed;
+  s.insertAdjacentHTML('beforeend','<div class="rainbow"></div>'+duoHTML()+'<div class="score">✨ <b>0</b></div>');
+  const duo=$('.duo',s), uni=$('.uni-w',s), sc=$('.score b',s);
+  duo.classList.add('walking'); $('.emma-w',s).classList.add('fairyfied');
+  let y=0, vy=0, air=false, n=0, next=1.6, last=performance.now(); const obs=[];
+  const mk=(html,cls,t)=>{ const e=el('<div class="ob '+cls+'">'+html+'</div>'); e.style.transform='translateX('+W*1.1+'px)'; s.append(e); obs.push({x:11,e,t}); };
+  function spawn(){
+    if(Math.random()<.6){ mk(['🪨','🪵','🍄'][Math.floor(Math.random()*3)],'rock','rock'); mk('✨','pow hi','hi'); }
+    else mk('✨','pow lo','lo');
+  }
+  function got(o){
+    n++; sc.textContent=n; tone(1200,.12,{type:'triangle'}); tone(1700,.16,{at:.06,type:'triangle'});
+    const c=center(o.e); burst(c[0],c[1],10); o.e.remove();
+    if(n%10===0){
+      confetti(70); sfx.magic(); s.classList.add('disco'); uni.classList.add('lit');
+      speed=Math.min(4.4,speed+.3); w.speed=speed; say('r2');
+      setTimeout(()=>{ if(g===gen){ s.classList.remove('disco'); uni.classList.remove('lit'); } },3500);
+    }
+  }
+  function bump(o){
+    tone(170,.22,{to:90,type:'square',vol:.14}); const px=W/10;
+    o.e.animate([{transform:'translateX('+o.x*px+'px)'},{transform:'translate('+(o.x+3)*px+'px,'+(-4*px)+'px) rotate(540deg)',opacity:0}],{duration:650,fill:'forwards'}).onfinish=()=>o.e.remove();
+  }
+  (function loop(now){
+    if(g!==gen) return;
+    const dt=Math.min(.05,(now-last)/1000)||0, px=W/10; last=now;
+    if(air){ vy-=24*dt; y+=vy*dt; if(y<=0){ y=0; air=false; duo.classList.add('walking'); } }
+    duo.style.transform='translateY('+(-y*px)+'px)';
+    next-=dt; if(next<=0){ spawn(); next=1.9+Math.random()*1.4; }
+    for(let i=obs.length-1;i>=0;i--){
+      const o=obs[i]; o.x-=speed*dt; let gone=false;
+      if(o.t==='rock'){ if(o.x>2.2&&o.x<3.6&&y<.55){ bump(o); gone=true; } }
+      else if(o.x>2&&o.x<5&&(o.t==='hi'?y>.8:y<1.6)){ got(o); gone=true; }
+      if(!gone&&o.x<-2){ o.e.remove(); gone=true; }
+      if(gone) obs.splice(i,1); else o.e.style.transform='translateX('+o.x*px+'px)';
+    }
+    requestAnimationFrame(loop);
+  })(last);
+  s.addEventListener('pointerdown',e=>{ e.preventDefault(); initAudio();
+    if(!air){ air=true; vy=9.5; duo.classList.remove('walking'); tone(480,.16,{to:900,type:'triangle',vol:.18}); } });
+  hint=()=>say('r1'); setTimeout(()=>{ if(g===gen) hint(); },500);
 };
 
 /* ---------- indulás ---------- */
